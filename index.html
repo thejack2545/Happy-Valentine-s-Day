@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine's Day 💕</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* หน้าแรก - กดปุ่มหัวใจ */
+      #firstPage {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        position: relative;
+        opacity: 0;
+        animation: pageLoad 1s ease forwards;
+      }
+
+      @keyframes pageLoad {
+        to {
+          opacity: 1;
+        }
+      }
+
+      #firstPage.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .hearts-background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .floating-heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float-up 4s linear infinite;
+        opacity: 0;
+      }
+
+      @keyframes float-up {
+        0% {
+          opacity: 0;
+          transform: translateY(0) rotate(0deg);
+        }
+        10% {
+          opacity: 0.8;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100vh) rotate(360deg);
+        }
+      }
+
+      .title {
+        font-size: 3em;
+        color: white;
+        text-align: center;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        animation:
+          fadeInUp 1s ease forwards 0.3s,
+          pulse 2s ease-in-out infinite 1.5s;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .instruction {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        text-align: center;
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards 0.6s;
+      }
+
+      .heart-button-container {
+        position: relative;
+        opacity: 0;
+        animation: scaleIn 0.8s ease forwards 0.9s;
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .heart-button {
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 40px rgba(255, 107, 157, 0.4);
+        position: relative;
+        user-select: none;
+      }
+
+      .heart-button:active {
+        transform: scale(0.95);
+      }
+
+      .heart-button.complete {
+        animation: heartbeat 0.5s ease;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.2);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        75% {
+          transform: scale(1.15);
+        }
+      }
+
+      .progress-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-90deg);
+        width: 220px;
+        height: 220px;
+      }
+
+      .progress-ring-circle {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.3);
+        stroke-width: 8;
+      }
+
+      .progress-ring-progress {
+        fill: none;
+        stroke: white;
+        stroke-width: 8;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 0.1s linear;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+      }
+
+      .progress-text {
+        color: white;
+        font-size: 1.5em;
+        margin-top: 20px;
+        text-align: center;
+        font-weight: bold;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards 1.2s;
+      }
+
+      /* หน้าจดหมาย */
+      #letterPage {
+        display: none;
+        min-height: 100vh;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards;
+      }
+
+      #letterPage.active {
+        display: flex;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .letter-container {
+        background: white;
+        padding: 50px;
+        border-radius: 20px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        position: relative;
+        animation: slideUp 0.8s ease forwards;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .letter-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 30px;
+        display: block;
+        border: 5px solid #ff6b9d;
+        box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        animation: rotateIn 1s ease;
+      }
+
+      @keyframes rotateIn {
+        from {
+          transform: rotate(-180deg) scale(0);
+          opacity: 0;
+        }
+        to {
+          transform: rotate(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      .letter-header {
+        font-size: 2em;
+        color: #ff6b9d;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+        animation: slideInLeft 0.8s ease;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .letter-content {
+        font-size: 1.2em;
+        line-height: 1.8;
+        color: #333;
+        text-align: center;
+        animation: slideInRight 1s ease;
+        animation-delay: 0.3s;
+        animation-fill-mode: both;
+      }
+
+      @keyframes slideInRight {
+        from {
+          transform: translateX(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .letter-hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        overflow: hidden;
+        border-radius: 20px;
+      }
+
+      .letter-heart {
+        position: absolute;
+        font-size: 30px;
+        animation: float-around 3s ease-in-out infinite;
+        opacity: 0.3;
+      }
+
+      @keyframes float-around {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        25% {
+          transform: translateY(-10px) translateX(10px);
+        }
+        50% {
+          transform: translateY(-20px) translateX(-10px);
+        }
+        75% {
+          transform: translateY(-10px) translateX(10px);
+        }
+      }
+
+      .signature {
+        margin-top: 30px;
+        text-align: right;
+        font-style: italic;
+        color: #666;
+        animation: fadeIn 1.5s ease;
+        animation-delay: 0.5s;
+        animation-fill-mode: both;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .title {
+          font-size: 2em;
+        }
+
+        .heart-button {
+          width: 150px;
+          height: 150px;
+          font-size: 60px;
+        }
+
+        .progress-ring {
+          width: 170px;
+          height: 170px;
+        }
+
+        .letter-container {
+          padding: 30px;
+        }
+
+        .letter-header {
+          font-size: 1.5em;
+        }
+
+        .letter-content {
+          font-size: 1em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- หน้าแรก -->
+    <div id="firstPage">
+      <div class="hearts-background" id="heartsBackground"></div>
+
+      <h1 class="title">💕 Happy Valentine's Day 💕</h1>
+      <p class="instruction">กดหัวใจค้างไว้เดี๋ยวนี้!</p>
+
+      <div class="heart-button-container">
+        <svg class="progress-ring">
+          <circle
+            class="progress-ring-circle"
+            cx="110"
+            cy="110"
+            r="100"
+          ></circle>
+          <circle
+            class="progress-ring-progress"
+            cx="110"
+            cy="110"
+            r="100"
+            id="progressCircle"
+          ></circle>
+        </svg>
+        <button class="heart-button" id="heartButton">❤️</button>
+      </div>
+
+      <div class="progress-text" id="progressText">0%</div>
+    </div>
+
+    <!-- หน้าจดหมาย -->
+    <div id="letterPage">
+      <div class="letter-container">
+        <div class="letter-hearts">
+          <span
+            class="letter-heart"
+            style="top: 10%; left: 10%; animation-delay: 0s"
+            >💕</span
+          >
+          <span
+            class="letter-heart"
+            style="top: 20%; right: 15%; animation-delay: 0.5s"
+            >💖</span
+          >
+          <span
+            class="letter-heart"
+            style="bottom: 15%; left: 20%; animation-delay: 1s"
+            >💗</span
+          >
+          <span
+            class="letter-heart"
+            style="bottom: 25%; right: 10%; animation-delay: 1.5s"
+            >💝</span
+          >
+        </div>
+
+        <!-- เปลี่ยนรูปภาพที่นี่ -->
+        <img src="cutephoto.jpg" alt="Valentine" class="letter-image" />
+
+        <!-- เปลี่ยนชื่อคนรับที่นี่ -->
+        <h2 class="letter-header">ถึงอ้วนตุ้ปป่องของเค้า 💕</h2>
+
+        <!-- เปลี่ยนข้อความที่นี่ -->
+        <div class="letter-content">
+          <p>
+            ในวันพิเศษนี้ เค้าอยากบอกว่า... ในปี้นี้เค้าอาจะยังไม่มีดอกไม้ให้น้า
+            รูปคู่ก้ยังไม่มีเลย
+            แต่ว่าเค้าขอบคุณอ้วนที่ยังอยู่กับเค้ามาเรื่อยๆเลยน้าา แปปเดียวก็จะ 3
+            เดือนแล้ว เค้าขอให้อ้วนอยู่กับเค้าไปอีกเยอะๆเลยนะ
+            เค้ายังไม่เคยรู้สึกผิดเลยที่เลือกอ้วนจริงๆ
+            รู้สึกดีใจอยู่ตลอดเลยคั้บบบ ที่ยังไม่อ้วนอยู่
+            อาจจะมีบ้างในช่วงที่เราไม่เข้าใจกันนิดหน่อย
+            แต่ยังไงเราก็จะผ่านมันไปด้วยกันอีกเยอะๆเลยเนาะ
+            อยู่กับเค้าไปอีกนานๆเลยนะคะ 💕
+          </p>
+
+          <!-- เปลี่ยนลายเซ็นที่นี่ -->
+          <div class="signature">- จาก.... ไม่บอกหรอก แบร่ 💕-</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ตั้งค่าตัวแปร
+      const heartButton = document.getElementById("heartButton");
+      const progressText = document.getElementById("progressText");
+      const progressCircle = document.getElementById("progressCircle");
+      const firstPage = document.getElementById("firstPage");
+      const letterPage = document.getElementById("letterPage");
+      const heartsBackground = document.getElementById("heartsBackground");
+
+      let progress = 0;
+      let isPressed = false;
+      let interval;
+
+      // คำนวณ stroke-dasharray และ stroke-dashoffset
+      const radius = 100;
+      const circumference = 2 * Math.PI * radius;
+      progressCircle.style.strokeDasharray = circumference;
+      progressCircle.style.strokeDashoffset = circumference;
+
+      // ฟังก์ชันสร้างหัวใจลอย
+      function createFloatingHeart() {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.textContent = ["❤️", "💕", "💖", "💗", "💝"][
+          Math.floor(Math.random() * 5)
+        ];
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+        heartsBackground.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+
+      // สร้างหัวใจลอยทุก 500ms
+      setInterval(createFloatingHeart, 500);
+
+      // ฟังก์ชันอัพเดทความคืบหน้า
+      function updateProgress() {
+        if (progress < 100) {
+          progress += 0.5;
+          progressText.textContent = Math.floor(progress) + "%";
+
+          const offset = circumference - (progress / 100) * circumference;
+          progressCircle.style.strokeDashoffset = offset;
+
+          // สร้างหัวใจเมื่อกด
+          if (Math.random() > 0.7) {
+            createFloatingHeart();
+          }
+        } else {
+          progress = 100;
+          progressText.textContent = "100%";
+          progressCircle.style.strokeDashoffset = 0;
+          heartButton.classList.add("complete");
+          clearInterval(interval);
+
+          // แสดงหน้าจดหมาย
+          setTimeout(() => {
+            firstPage.classList.add("hidden");
+            setTimeout(() => {
+              firstPage.style.display = "none";
+              letterPage.classList.add("active");
+            }, 500);
+          }, 800);
+        }
+      }
+
+      // เหตุการณ์กดปุ่ม (Desktop)
+      heartButton.addEventListener("mousedown", () => {
+        isPressed = true;
+        interval = setInterval(updateProgress, 50);
+      });
+
+      heartButton.addEventListener("mouseup", () => {
+        isPressed = false;
+        clearInterval(interval);
+      });
+
+      heartButton.addEventListener("mouseleave", () => {
+        isPressed = false;
+        clearInterval(interval);
+      });
+
+      // เหตุการณ์กดปุ่ม (Mobile)
+      heartButton.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        isPressed = true;
+        interval = setInterval(updateProgress, 50);
+      });
+
+      heartButton.addEventListener("touchend", (e) => {
+        e.preventDefault();
+        isPressed = false;
+        clearInterval(interval);
+      });
+
+      heartButton.addEventListener("touchcancel", (e) => {
+        e.preventDefault();
+        isPressed = false;
+        clearInterval(interval);
+      });
+    </script>
+  </body>
+</html>
